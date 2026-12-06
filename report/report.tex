@@ -1,0 +1,84 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor}
+\definecolor{headingblue}{HTML}{174778}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={MH6832 Assignment 1: Portfolio optimization in a binomial market (Report)}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\sectiontitle}[1]{\par\addvspace{8pt}{\large\bfseries #1}\par\nobreak}
+\newcommand{\prompt}[1]{\textit{#1}}
+\newcommand{\blankcell}{\rule{1.5cm}{.35pt}}
+\newcommand{\plotresult}[2]{%
+  \par\IfFileExists{#1}{%
+    \begin{center}
+      \includegraphics[width=.9\linewidth,height=.20\textheight,keepaspectratio]{#1}%
+    \end{center}%
+  }{\prompt{[Insert figure]}\enspace}#2\par}
+\begin{document}
+\begin{center}
+  {\large\bfseries [MH6832] Reinforcement Learning for Finance}\par
+  {\Large\bfseries\color{headingblue}Assignment 1: Portfolio optimization in a binomial market}\par
+  Individual assignment report
+\end{center}
+
+\textbf{Full name}\quad NAKKEERAN SRIVATHSAAN\hfill
+\textbf{Matriculation number}\quad G2603267C
+
+\textbf{Code:} \url{https://github.com/srivathsaan/RL-assignment} \quad (exact commands in \texttt{README.md}).
+
+\sectiontitle{Market and wealth grid}
+$d=10$ stocks with distinct up probabilities $p_i=0.45,0.47,\dots,0.63$. Returns run from $r^\pm=+10\%/{-5.5\%}$ (stock 1) to $+1.6\%/{-1.3\%}$ (stock 10), so riskier stocks have higher means ($E[Z_i]$ from $1.48\%$ to $0.53\%$, sd from $7.7\%$ to $1.4\%$).
+The wealth grid is whole-dollar, $G=\{80,\dots,119\}$, with $L=80$, $x_0=100$, $H=120$ ($m=40$), $\alpha=0.02$ and $\gamma=0.95$.
+The menu $D$ has five portfolios, each investing $b(a)=\$80=L$, so $A(x)=D$ for all $x\in G$: \emph{defensive} (\$20 in each of stocks 7--10), \emph{equal} (\$8 in each stock), \emph{income} (\$20 in stocks 5--8), \emph{growth} (\$80 over stocks 3--5) and \emph{aggressive} (\$40 in stocks 1--2).
+\textbf{Trade-off at $x_0$:} \emph{equal} has $E[a\cdot Z]=0.785$ and $\mathrm{Var}=1.37$, against $0.559$ and $0.84$ for \emph{defensive}. Spreading across riskier stocks raises the expected weekly gain but also its variance, which CARA utility penalises.
+\textbf{Reaching High:} every portfolio has drift above the projection loss, and \emph{aggressive} gains up to \$7.4 a week, so $Y\ge H$ is reachable from $x_0$. Any all-down week lowers wealth, so $m$ such weeks force exit.
+\textbf{Pilot:} exact absorbing-chain solves give a worst-case $E[\tau]$ over all deterministic policies of $107.9$ weeks from $x_0$; a wider grid $[50,150)$ let optimal policies hover ($E[\tau]\approx10^{11}$). Tasks 1--2 enumerate the $2^{10}$ outcomes exactly.
+
+\sectiontitle{Task 1. Value iteration}
+\plotresult{../figures/value_iteration.pdf}{\textbf{Figure 1.} $v_k(x_0)$ versus sweep $k$, synchronous VI from $v_0=0$. Final value at $x_0$: $16.862925$ after $K=280$ sweeps.\quad Selected portfolio: \emph{defensive}.}
+Stopping tolerance $\eta=10^{-8}$, giving $\|v_K-v^*\|_\infty\le\gamma\eta/(1-\gamma)=1.9\times10^{-7}$. Greedy policy: \emph{aggressive} at \$80, \emph{defensive} on \$81--87 and \$94--117, \emph{equal} on \$88--93, \emph{income} at \$118, \emph{growth} at \$119.
+
+\sectiontitle{Task 2. Policy iteration}
+\plotresult{../figures/policy_iteration.pdf}{\textbf{Figure 2.} $v_{\pi_j}(x_0)$ versus policy round $j$: $16.8284\to16.8612\to16.8629$.}
+\textbf{Table 1.} Portfolio choices at selected wealth levels.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Wealth & Initial portfolio & After first improvement & Final portfolio\\
+\midrule
+80 & defensive & aggressive & aggressive\\
+90 & defensive & equal & equal\\
+100 & defensive & defensive & defensive\\
+119 & defensive & aggressive & growth\\
+\bottomrule
+\end{tabular}
+\end{center}
+The initial policy is \emph{defensive} in every state. Each evaluation is exact, solving $(I-\gamma P_\pi)v=R_\pi$, and the current portfolio is kept unless another beats it by more than $10^{-10}$. The policy changed in 8 states, then 2, then none. Against Task 1, $\max_x|v_{\mathrm{PI}}(x)-v_{\mathrm{VI}}(x)|=1.2\times10^{-7}$, within the VI bound above. Both choose the same portfolio in all 40 states; no state has its top two $q$-values within $10^{-6}$, so no tie differences arise. Benchmark: $v^*(x_0)=16.862925$ (PI).
+
+\sectiontitle{Task 3. First-visit Monte Carlo control}
+Each run starts from $\hat q_0=0$, and ties go to the lowest menu index, so $\pi_0=$ \emph{defensive} everywhere. Training uses sampled returns; the known law is used only to evaluate frozen policies exactly.
+\emph{Exploring starts:} $(X_0,A_0)$ is uniform over all 200 feasible pairs. \emph{$\varepsilon$-greedy:} $\varepsilon=0.05$ and $0.2$, starting at $x_0$.
+Each run trains for 50{,}000 episodes, with checkpoints at $n=10,10^2,10^3,5{\cdot}10^3,2{\cdot}10^4,5{\cdot}10^4$. Seeds are 6833, 6834 and 6835 for training and 6836 for testing.
+\plotresult{../figures/exploration_sensitivity.pdf}{\textbf{Figure 3.} Optimality gap $v^*(x_0)-v_{\pi_n}(x_0)$ after $n$ training episodes. Each frozen $\pi_n$ is evaluated exactly: the greedy policy for exploring starts, and the actual $\varepsilon$-greedy policy otherwise. $g_n(x_0)$ at the first and last checkpoints: exploring starts \emph{defensive}$\to$\emph{defensive}; $\varepsilon=0.05$ \emph{defensive}$\to$\emph{income}; $\varepsilon=0.2$ \emph{growth}$\to$\emph{defensive}. Dotted lines show the gap of an $\varepsilon$-greedy policy built around $\pi^*$: $0.129$ for $\varepsilon=0.05$ and $0.515$ for $\varepsilon=0.2$.}
+\textbf{Effect of $\varepsilon$ and budget.} All gaps shrink with $n$, to $0.178$ (exploring starts), $0.323$ ($\varepsilon=0.05$) and $0.548$ ($\varepsilon=0.2$) after 50{,}000 episodes. A larger $\varepsilon$ estimates $q$ faster but pays a permanent exploration cost: $\varepsilon=0.2$ is only $0.03$ above its floor, while $\varepsilon=0.05$ has a lower floor but is still $0.19$ above it. Exploring starts has no exploration in the evaluated policy, but levels off near $0.18$: near $x_0$ the top two $q^*$ differ by about $0.01$ ($16.863$ vs $16.856$) while a return has sd about $1.1$, so separating them needs about $(1.1/0.005)^2\approx5\times10^4$ visits per pair, and sample means that also average returns from earlier policies converge more slowly still. Errors are thus at near-ties and cost little value.
+
+\textbf{Table 2.} Exit outcomes from $x_0$ ($N=10{,}000$ fresh episodes per final policy).
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Policy & Fraction $Y_\tau<L$ & Fraction $Y_\tau\ge H$ & Mean $\tau$ (weeks)\\
+\midrule
+Greedy after exploring starts & 0.0004 & 0.9996 & 91.1 (s.e.\ 0.5)\\
+$\varepsilon$-greedy ($\varepsilon=0.05$) & 0.0036 & 0.9964 & 87.8 (s.e.\ 0.5)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Exact values agree ($0.0005/0.9995$, $E[\tau]=91.3$; $0.0028/0.9972$, $87.5$). \textbf{Trade-off.} Both policies hold \emph{defensive} or \emph{income} around $x_0$. These low-variance portfolios drift slowly upward (about \$0.6--0.7 a week before projection), so episodes last about 90 weeks and almost always end at High. Since reward accrues weekly until exit, a slow upper exit beats a fast one.
+The $\varepsilon$-greedy policy occasionally takes \emph{growth} or \emph{aggressive} at random (sd \$2.3 and \$4.1 a week). That raises the lower-exit fraction about ninefold and shortens episodes by about 3 weeks, which is part of its larger gap.
+
+\sectiontitle{Remark}
+None.
+\end{document}

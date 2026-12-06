@@ -1,0 +1,301 @@
+{
+  "epsilons": [
+    0.05,
+    0.2
+  ],
+  "n_episodes": 50000,
+  "checkpoints": [
+    10,
+    100,
+    1000,
+    5000,
+    20000,
+    50000
+  ],
+  "n_test": 10000,
+  "seeds": {
+    "es": 6833,
+    "eps0": 6834,
+    "eps1": 6835,
+    "test": 6836
+  },
+  "v_star_x0": 16.862925430823534,
+  "exploration_floor": {
+    "0.05": 0.1292907659981033,
+    "0.2": 0.5146842331200823
+  },
+  "tie_rule": "lowest action index (first portfolio in MENU); pi_0 = defensive",
+  "exploring_start_distribution": "uniform over all feasible (x, a) pairs",
+  "curves": {
+    "Exploring starts (greedy)": [
+      {
+        "episode": 10,
+        "v_x0": 16.52411426352999,
+        "gap": 0.3388111672935423,
+        "g_x0": "defensive"
+      },
+      {
+        "episode": 100,
+        "v_x0": 16.175766199878517,
+        "gap": 0.6871592309450172,
+        "g_x0": "growth"
+      },
+      {
+        "episode": 1000,
+        "v_x0": 16.566054630676454,
+        "gap": 0.29687080014707945,
+        "g_x0": "defensive"
+      },
+      {
+        "episode": 5000,
+        "v_x0": 16.68459586153227,
+        "gap": 0.17832956929126453,
+        "g_x0": "defensive"
+      },
+      {
+        "episode": 20000,
+        "v_x0": 16.6845460533599,
+        "gap": 0.17837937746363508,
+        "g_x0": "defensive"
+      },
+      {
+        "episode": 50000,
+        "v_x0": 16.684813142189196,
+        "gap": 0.17811228863433826,
+        "g_x0": "defensive"
+      }
+    ],
+    "epsilon-greedy, epsilon = 0.05": [
+      {
+        "episode": 10,
+        "v_x0": 16.242664875766557,
+        "gap": 0.6202605550569764,
+        "g_x0": "defensive"
+      },
+      {
+        "episode": 100,
+        "v_x0": 15.860838877508046,
+        "gap": 1.002086553315488,
+        "g_x0": "aggressive"
+      },
+      {
+        "episode": 1000,
+        "v_x0": 16.421338775829973,
+        "gap": 0.44158665499356076,
+        "g_x0": "income"
+      },
+      {
+        "episode": 5000,
+        "v_x0": 16.431703884853352,
+        "gap": 0.4312215459701818,
+        "g_x0": "income"
+      },
+      {
+        "episode": 20000,
+        "v_x0": 16.506788093927547,
+        "gap": 0.35613733689598703,
+        "g_x0": "income"
+      },
+      {
+        "episode": 50000,
+        "v_x0": 16.54031205444271,
+        "gap": 0.32261337638082566,
+        "g_x0": "income"
+      }
+    ],
+    "epsilon-greedy, epsilon = 0.2": [
+      {
+        "episode": 10,
+        "v_x0": 15.56631648390718,
+        "gap": 1.2966089469163542,
+        "g_x0": "growth"
+      },
+      {
+        "episode": 100,
+        "v_x0": 15.937859061688838,
+        "gap": 0.9250663691346954,
+        "g_x0": "growth"
+      },
+      {
+        "episode": 1000,
+        "v_x0": 16.097534023433656,
+        "gap": 0.7653914073898775,
+        "g_x0": "growth"
+      },
+      {
+        "episode": 5000,
+        "v_x0": 16.214399934457127,
+        "gap": 0.6485254963664069,
+        "g_x0": "defensive"
+      },
+      {
+        "episode": 20000,
+        "v_x0": 16.275053671049175,
+        "gap": 0.5878717597743588,
+        "g_x0": "defensive"
+      },
+      {
+        "episode": 50000,
+        "v_x0": 16.315340078350893,
+        "gap": 0.5475853524726411,
+        "g_x0": "defensive"
+      }
+    ]
+  },
+  "final_greedy_policies": {
+    "Exploring starts (greedy)": [
+      "aggressive",
+      "defensive",
+      "defensive",
+      "equal",
+      "equal",
+      "defensive",
+      "defensive",
+      "defensive",
+      "equal",
+      "defensive",
+      "income",
+      "equal",
+      "equal",
+      "defensive",
+      "income",
+      "equal",
+      "income",
+      "income",
+      "defensive",
+      "defensive",
+      "defensive",
+      "income",
+      "income",
+      "income",
+      "income",
+      "growth",
+      "income",
+      "defensive",
+      "defensive",
+      "defensive",
+      "defensive",
+      "defensive",
+      "equal",
+      "defensive",
+      "defensive",
+      "income",
+      "defensive",
+      "defensive",
+      "income",
+      "growth"
+    ],
+    "epsilon-greedy, epsilon = 0.05": [
+      "income",
+      "defensive",
+      "defensive",
+      "defensive",
+      "growth",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "defensive",
+      "income",
+      "income",
+      "income",
+      "defensive",
+      "equal",
+      "income",
+      "income",
+      "growth",
+      "income",
+      "defensive",
+      "equal",
+      "defensive",
+      "defensive",
+      "defensive",
+      "income",
+      "defensive",
+      "income",
+      "equal",
+      "income",
+      "defensive",
+      "income",
+      "defensive",
+      "defensive",
+      "defensive",
+      "income",
+      "growth"
+    ],
+    "epsilon-greedy, epsilon = 0.2": [
+      "aggressive",
+      "defensive",
+      "equal",
+      "defensive",
+      "equal",
+      "equal",
+      "defensive",
+      "equal",
+      "income",
+      "defensive",
+      "income",
+      "defensive",
+      "income",
+      "equal",
+      "equal",
+      "defensive",
+      "defensive",
+      "income",
+      "defensive",
+      "defensive",
+      "defensive",
+      "defensive",
+      "defensive",
+      "defensive",
+      "income",
+      "income",
+      "defensive",
+      "defensive",
+      "defensive",
+      "income",
+      "defensive",
+      "defensive",
+      "defensive",
+      "defensive",
+      "defensive",
+      "defensive",
+      "defensive",
+      "defensive",
+      "income",
+      "growth"
+    ]
+  },
+  "table2": {
+    "Greedy after exploring starts": {
+      "frac_low": 0.0004,
+      "frac_high": 0.9996,
+      "mean_tau": 91.0511,
+      "se_tau": 0.5224875196593886,
+      "mean_return": 16.668940240187094,
+      "sd_return": 1.099108442850354,
+      "exact": {
+        "p_low": 0.0005160878862608964,
+        "p_high": 0.9994839121137391,
+        "mean_tau": 91.25572242052307
+      }
+    },
+    "epsilon-greedy (epsilon = 0.05)": {
+      "frac_low": 0.0036,
+      "frac_high": 0.9964,
+      "mean_tau": 87.7677,
+      "se_tau": 0.5174094171171338,
+      "mean_return": 16.552115028166313,
+      "sd_return": 1.2506005881818734,
+      "exact": {
+        "p_low": 0.0028341333901925614,
+        "p_high": 0.9971658666098074,
+        "mean_tau": 87.54246662724543
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# LaTeX build artefacts
+report/*.aux
+report/*.log
+report/*.out
+report/*.synctex.gz
+
+# Course material (not ours to publish)
+MH6832_Assignment.pdf
+instruction.txt
+MH6832_Report_Template.tex
+
+# OS
+.DS_Store
