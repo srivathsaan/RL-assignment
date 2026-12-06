@@ -118,6 +118,7 @@ enumerate all 2¹⁰ = 1024 joint up/down outcomes exactly.
   ε = 0.05 policy on 10,000 fresh episodes each from x0, and also prints the exact
   exit probabilities as a check on the simulator.
 
-## Collaboration
+## Remark
 
-None.
+- **Other students:** None. No other student's code or work was used.
+- **AI assistance:** AI tools were used to assist with coding.
